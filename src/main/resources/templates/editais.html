@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Editais</title>
+    <link th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}" rel="stylesheet"/>
+</head>
+<body>
+    
+    <div th:replace="~{fragments/Layout :: custom-header}">
+    </div>
+    
+    <div class="container mt-4">
+        <div class="row justify-content-center">               
+            <table class="table table-striped-columns">
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Descrição</th>
+                    <th>Data Fechamento</th>
+                    <th>Status</th>
+                    <th>Ação</th>
+                </tr>
+                <tr th:each="edital : ${editais}">
+                    <td th:text="${edital.id}"></td>
+                    <td th:text="${edital.titulo}"></td>
+                    <td th:text="${edital.descricao}"></td>
+                    <td th:text="${edital.data_fechamento}"></td>
+                    <td th:text="${edital.status}"></td>
+                    <td>
+                        <a th:href="@{/lance/{id}(id=${edital.id})}" class="btn btn-sm btn-primary">Fazer Lance</a>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+            
+    <script th:src="@{/webjars/bootstrap/5.3.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>
